@@ -1,0 +1,79 @@
+% Define que este é um package LaTeX
+\ProvidesPackage{luapoemformats}[2025/01/15 v1.0 Formatos para poemas]
+
+% Pacotes necessários (se houver)
+%\RequirePackage{xcolor}  % Exemplo de dependência
+\RequirePackage{lettrine}
+\RequirePackage{luacode}
+\RequirePackage{xkeyval}
+% Definir uma chave de opção para o caminho
+\newcommand{\luapath}{}
+
+% Lê a opção de caminho de diretório
+\DeclareOptionX{luapath}[./]{%
+  \renewcommand{\luapath}{#1}%
+}
+\ProcessOptionsX
+
+% Definir comandos e ambientes personalizados
+\newcommand{\PoemTitle}[1]{%
+  \begin{center}
+    \textbf{\Large #1}
+  \end{center}
+}
+
+% Definir comandos e ambientes personalizados
+\newcommand{\PoemTitleSubtitle}[2]{%
+  \begin{center}
+    \textbf{\Large #1}\\{(#2)}
+  \end{center}
+}
+
+% Comando para definir o autor de um poema
+\newcommand{\PoemAuthor}[1]{%
+  \begin{flushright}
+    \textit{#1}
+  \end{flushright}
+}
+
+
+
+\newcommand{\PoemParagraphsStaircase}[2]{%
+  \directlua{%
+    %kpse.set_program_name("luatex")
+    local user_path = "\luapath" 
+    %package.path = user_path .. "/?.lua;" .. package.path
+  
+    %local base_path = kpse.lookup("luapoemformats.sty")
+    %print(">>>>>>>>" , package.path , "<<<<<<<<<<<<<")
+    %local script_path = base_path:gsub("luapoemformats.sty", "")
+    %print(">>>>>>>>" .. script_path .. "<<<<<<<<<<<<<")
+    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+    local text = FormatStaircase("#1","#2") % Nome do arquivo passado como argumento
+    tex.print(text) % Use tex.print para respeitar parágrafos
+  }
+}
+
+\newcommand{\PoemParagraphsPingPong}[2]{%
+  \directlua{%
+    local user_path = "\luapath" 
+
+    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+    local text = FormatPingPong("#1","#2") % Nome do arquivo passado como argumento
+    tex.print(text) % Use tex.print para respeitar parágrafos
+  }
+}
+
+\newcommand{\PoemParagraphs}[1]{%
+  \directlua{%
+    local user_path = "\luapath" 
+
+    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+    local text = FormatClassic("#1") % Nome do arquivo passado como argumento
+    tex.print(text) % Use tex.print para respeitar parágrafos
+  }
+}
+
+% Fim do arquivo
+\endinput
+

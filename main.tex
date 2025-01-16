@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+% Language setting
+% Pacotes essenciais para português
+\usepackage[utf8]{inputenc}  % Codificação UTF-8
+\usepackage[T1]{fontenc}     % Suporte a caracteres acentuados
+\usepackage[portuguese]{babel}  % Língua portuguesa
+
+\usepackage{tcolorbox}
+
+
+% Set page size and margins
+\usepackage{geometry}
+
+\geometry{%
+  paperheight=8.5in,
+  paperwidth=5.5in,
+  top=2.0cm,
+  bottom=2.5cm,
+  right=2.0cm,
+  left=2.0cm
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Adds the "packages" directory to the tex search path
+\makeatletter
+\def\input@path{{./packages}}
+\makeatother
+
+% Adds the "packages" directory to the lua search path
+\usepackage[luapath=./packages]{luapoemformats}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{luapoemformats package}
+\author{Fernando Pujaico Rivera}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Using package}
+Copy the \texttt{luapoemformats.sty} and \texttt{luapoemformats.lua} files to some directory, 
+by example \texttt{./packages}.
+Later, before the begin of document agregate the next code.
+
+\begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
+\small
+\begin{verbatim}
+% Adds the "packages" directory
+% to the tex search path
+\makeatletter
+\def\input@path{{./packages}}
+\makeatother
+
+% Indicates that "./packages" is the directory
+% of luapoemformats.lua 
+\usepackage[luapath=./packages]{luapoemformats}
+\end{verbatim}
+\end{tcolorbox}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Use example 1}
+
+If we assume that the file \texttt{poesia.txt} exist and content some poem text. 
+Then, the next code can be used
+
+\begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
+\small
+\begin{verbatim}
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphsStaircase{poesia.txt}{lettrine}
+
+\PoemAuthor{Some author name}
+\end{verbatim}
+\end{tcolorbox}
+
+The code returns the next result.
+
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphsStaircase{poesia.txt}{lettrine}
+
+\PoemAuthor{Some author name}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Use example 2}
+
+If we assume that the file \texttt{poesia.txt} exist and content some poem text. 
+Then, the next code can be used
+
+\begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
+\small
+\begin{verbatim}
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphsPingPong{poesia.txt}{left}
+
+\PoemAuthor{Some author name}
+\end{verbatim}
+\end{tcolorbox}
+
+The code returns the next result.
+
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphsPingPong{poesia.txt}{right}
+
+\PoemAuthor{Some author name}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Use example 3}
+
+If we assume that the file \texttt{poesia.txt} exist and content some poem text. 
+Then, the next code can be used
+
+\begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
+\small
+\begin{verbatim}
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphs{poesia.txt}
+
+\PoemAuthor{Some author name}
+\end{verbatim}
+\end{tcolorbox}
+
+The code returns the next result.
+
+\PoemTitleSubtitle{Some title}{My subtitle}
+
+\PoemParagraphs{poesia.txt}
+
+\PoemAuthor{Some author name}
+
+\end{document}
