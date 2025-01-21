@@ -4,8 +4,23 @@
 % Pacotes necessários (se houver)
 %\RequirePackage{xcolor}  % Exemplo de dependência
 \RequirePackage{lettrine}
-\RequirePackage{luacode}
 \RequirePackage{xkeyval}
+
+
+
+
+
+\ifdefined\HCode% verifico se uso htlatex
+    % Definições alternativas para htlatex
+    {}
+\else
+    % Código normal para LuaLaTeX
+    \RequirePackage{luacode}
+\fi
+
+
+
+
 % Definir uma chave de opção para o caminho
 \newcommand{\luapath}{}
 
@@ -15,8 +30,13 @@
 }
 \ProcessOptionsX
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
 % Definir comandos e ambientes personalizados
-\newcommand{\PoemTitle}[1]{%
+\newcommand{\PoemTitleOnly}[1]{%
   \begin{center}
     \textbf{\Large #1}
   \end{center}
@@ -38,41 +58,70 @@
 
 
 
-\newcommand{\PoemParagraphsStaircase}[2]{%
-  \directlua{%
-    %kpse.set_program_name("luatex")
-    local user_path = "\luapath" 
-    %package.path = user_path .. "/?.lua;" .. package.path
-  
-    %local base_path = kpse.lookup("luapoemformats.sty")
-    %print(">>>>>>>>" , package.path , "<<<<<<<<<<<<<")
-    %local script_path = base_path:gsub("luapoemformats.sty", "")
-    %print(">>>>>>>>" .. script_path .. "<<<<<<<<<<<<<")
-    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
-    local text = FormatStaircase("#1","#2") % Nome do arquivo passado como argumento
-    tex.print(text) % Use tex.print para respeitar parágrafos
-  }
-}
 
-\newcommand{\PoemParagraphsPingPong}[2]{%
-  \directlua{%
-    local user_path = "\luapath" 
+\ifdefined\HCode% verifico se uso htlatex
+    % Definições alternativas para htlatex
+    \newcommand{\PoemParagraphsStaircase}[2]{
+    \input{#1}
+    }
+\else
+    % Código normal para LuaLaTeX
+    \newcommand{\PoemParagraphsStaircase}[2]{%
+      \directlua{%
+        %kpse.set_program_name("luatex")
+        local user_path = "\luapath" 
+        %package.path = user_path .. "/?.lua;" .. package.path
+      
+        %local base_path = kpse.lookup("luapoemformats.sty")
+        %print(">>>>>>>>" , package.path , "<<<<<<<<<<<<<")
+        %local script_path = base_path:gsub("luapoemformats.sty", "")
+        %print(">>>>>>>>" .. script_path .. "<<<<<<<<<<<<<")
+        dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+        local text = FormatStaircase("#1","#2") % Nome do arquivo passado como argumento
+        tex.print(text) % Use tex.print para respeitar parágrafos
+      }
+    }
+\fi
 
-    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
-    local text = FormatPingPong("#1","#2") % Nome do arquivo passado como argumento
-    tex.print(text) % Use tex.print para respeitar parágrafos
-  }
-}
 
-\newcommand{\PoemParagraphs}[1]{%
-  \directlua{%
-    local user_path = "\luapath" 
+\ifdefined\HCode% verifico se uso htlatex
+    % Definições alternativas para htlatex
+    \newcommand{\PoemParagraphsPingPong}[2]{
+    \input{#1}
+    }
+\else
+    % Código normal para LuaLaTeX
+    \newcommand{\PoemParagraphsPingPong}[2]{%
+      \directlua{%
+        local user_path = "\luapath" 
 
-    dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
-    local text = FormatClassic("#1") % Nome do arquivo passado como argumento
-    tex.print(text) % Use tex.print para respeitar parágrafos
-  }
-}
+        dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+        local text = FormatPingPong("#1","#2") % Nome do arquivo passado como argumento
+        tex.print(text) % Use tex.print para respeitar parágrafos
+      }
+    }
+\fi
+
+
+\ifdefined\HCode% verifico se uso htlatex
+    % Definições alternativas para htlatex
+    \newcommand{\PoemParagraphs}[1]{
+    \input{#1}
+    }
+\else
+    % Código normal para LuaLaTeX
+    \newcommand{\PoemParagraphs}[1]{%
+      \directlua{%
+        local user_path = "\luapath" 
+
+        dofile(user_path .. "/luapoemformats.lua") % Carrega o arquivo Lua
+        local text = FormatClassic("#1") % Nome do arquivo passado como argumento
+        tex.print(text) % Use tex.print para respeitar parágrafos
+      }
+    }
+\fi
+
+
 
 % Fim do arquivo
 \endinput
