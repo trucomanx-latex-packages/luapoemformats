@@ -39,9 +39,9 @@
 \begin{document}
 \maketitle
 \section{Using package}
-Copy the \texttt{luapoemformats.sty} and \texttt{luapoemformats.lua} files to some directory, 
+Copy \texttt{luapoemformats.sty} and \texttt{luapoemfor\-mats.lua} files to some directory, 
 by example \texttt{./packages}.
-Later, before the begin of document agregate the next code.
+Later, at the begin of document agregate the next code.
 
 \begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
 \small
@@ -68,6 +68,7 @@ Then, the next code can be used
 \begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
 \small
 \begin{verbatim}
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphsStaircase{poesia.txt}{lettrine}
@@ -78,6 +79,7 @@ Then, the next code can be used
 
 The code returns the next result.
 
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphsStaircase{poesia.txt}{lettrine}
@@ -85,6 +87,7 @@ The code returns the next result.
 \PoemAuthor{Some author name}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \section{Use example 2}
 
 If we assume that the file \texttt{poesia.txt} exist and content some poem text. 
@@ -93,6 +96,7 @@ Then, the next code can be used
 \begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
 \small
 \begin{verbatim}
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphsPingPong{poesia.txt}{left}
@@ -103,6 +107,7 @@ Then, the next code can be used
 
 The code returns the next result.
 
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphsPingPong{poesia.txt}{right}
@@ -111,6 +116,7 @@ The code returns the next result.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
 \section{Use example 3}
 
 If we assume that the file \texttt{poesia.txt} exist and content some poem text. 
@@ -119,6 +125,7 @@ Then, the next code can be used
 \begin{tcolorbox}[colback=gray!20, colframe=gray!20, rounded corners]
 \small
 \begin{verbatim}
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphs{poesia.txt}
@@ -129,6 +136,7 @@ Then, the next code can be used
 
 The code returns the next result.
 
+\newpage
 \PoemTitleSubtitle{Some title}{My subtitle}
 
 \PoemParagraphs{poesia.txt}
